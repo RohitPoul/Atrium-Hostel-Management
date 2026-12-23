@@ -1,0 +1,74 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+dist/
+dist-ssr/
+build/
+*.local
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Self-hosted local database & runtime data
+.local-supabase/
+pgdata/
+*.sql.bak
+
+# Python virtual environments & caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# AI models, weights, embeddings & temporary media
+models/
+weights/
+dataset/
+datasets/
+temp/
+tmp/
+uploads/
+*.pth
+*.pt
+*.onnx
+*.pkl
+*.pickle
+*.bin
+*.safetensors
+*.h5
+*.tflite
+*.pb
+
+# Logs & diagnostics
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editors & IDEs
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Operating system artifacts
+.DS_Store
+Thumbs.db
+Desktop.ini
