@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" class="dark" data-theme="obsidian">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="/brand/favicon.png" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Atrium — Biometric residential attendance & campus operations platform" />
+  <meta name="theme-color" content="#0B0C0F" />
+  <title>Atrium</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <meta property="og:title" content="Atrium" />
+  <meta property="og:description" content="Biometric residential attendance & campus operations platform" />
+  <meta property="og:type" content="website" />
+
+  <!-- Prevent theme flash before React mounts -->
+  <script>
+    (function () {
+      try {
+        var allowed = ["obsidian", "pitch", "slate", "arctic", "crimson"];
+        var saved = localStorage.getItem("atrium-theme");
+        var chosen = allowed.indexOf(saved) !== -1 ? saved : "obsidian";
+        if (saved && allowed.indexOf(saved) === -1) {
+          localStorage.setItem("atrium-theme", chosen);
+        }
+        var root = document.documentElement;
+        root.classList.add("dark");
+        root.classList.remove("light");
+        root.setAttribute("data-theme", chosen);
+      } catch (e) { }
+    })();
+  </script>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+
+</html>
