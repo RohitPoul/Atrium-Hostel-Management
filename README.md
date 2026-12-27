@@ -169,6 +169,7 @@ All schema and security definitions live in [`supabase/migrations/`](supabase/mi
 | [`0001_init.sql`](supabase/migrations/0001_init.sql) | Core tables: `buildings`, `blocks`, `floors`, `rooms`, `students`, `attendance`, `attendance_settings`, `recognition_confidence`, indexes & foreign keys |
 | [`0002_auth.sql`](supabase/migrations/0002_auth.sql) | `pgcrypto`, `app_users` (bcrypt cost 12), RLS policies, `anon` lockdown, and RPCs (`auth_verify_login`, `verify_password`, `change_password`, `get_my_profile`, `update_my_profile`, `delete_student_with_password`) |
 | [`0003_flexible_attendance_times.sql`](supabase/migrations/0003_flexible_attendance_times.sql) | Updates `attendance_settings` time constraint (`start_time <> end_time`) to support overnight attendance windows |
+| [`0004_leave_times.sql`](supabase/migrations/0004_leave_times.sql) | Adds optional `leave_start_time` and `leave_end_time` timestamps to `attendance` for exact departure/return tracking |
 
 ---
 
@@ -176,30 +177,17 @@ All schema and security definitions live in [`supabase/migrations/`](supabase/mi
 
 ### 1. Prerequisites
 - **Node.js** 18+ and **npm**
-- **Python** 3.11+ (virtual environment at `.venv/`)
-- Portable **PostgreSQL 17** and **PostgREST 16.7** in `.local-supabase/`
+- **Python** 3.11+
 
-### 2. Configure Environment
-Copy `.env.example` to `.env`:
+### 2. One-Command Local Setup (Windows)
+Run the bootstrap script once — it downloads portable **PostgreSQL 17** and **PostgREST**, applies all SQL migrations, generates a fresh random JWT secret & `.env`, creates `.venv`, and installs all dependencies automatically:
 
-```bash
-cp .env.example .env
+```powershell
+.\setup-local.ps1
 ```
 
-```env
-VITE_GATEWAY_URL=http://localhost:54321
-VITE_SUPABASE_ANON_KEY=replace-with-local-anon-jwt
-
-# Optional: connect a biometric recognition service when ready
-# VITE_RECOGNITION_URL=http://localhost:8000
-```
-
-### 3. Install Dependencies & Launch
-```bash
-npm install
-```
-
-Start the complete local stack on Windows (PostgreSQL 17, PostgREST, Local Gateway, and Vite):
+### 3. Launch Atrium
+Start the complete local stack (PostgreSQL 17, PostgREST, Local Gateway, and Vite):
 ```powershell
 .\start-local.ps1
 ```
@@ -212,6 +200,8 @@ Stop all background services cleanly:
 Open **`http://localhost:3000`** in your browser.
 
 > **Default Local Admin Login:** `admin` / `admin123` *(update anytime from **Profile**).*
+
+*(Optional: to customize the gateway URL or plug in a v2 biometric engine, see [`.env.example`](.env.example).)*
 
 ---
 
