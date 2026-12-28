@@ -30,7 +30,7 @@
 
 ## What is Atrium?
 
-**Atrium — Hostel Management** is an open-source, self-hosted residential operations platform built for hostels, campus dormitories, and student housing.
+**Atrium Hostel Management** is an open-source, self-hosted residential operations platform built for hostels, campus dormitories, and student housing.
 
 Instead of relying on cloud vendor lock-in or fragmented spreadsheets, Atrium gives wardens and campus administrators a single, dark-first control plane for:
 - **Multi-level property hierarchy** (`Building → Block → Floor → Room → Resident`)
