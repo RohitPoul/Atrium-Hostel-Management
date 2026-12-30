@@ -1,0 +1,509 @@
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Atrium — Centralized 5-Theme Dark Studio Design System
+ * Zero harsh white surfaces. Zero lavender/AI-slop accents.
+ * Built on 60/30/10 tonal architecture: deep canvas / elevated surface / disciplined accent.
+ */
+@layer base {
+  /* 1. Obsidian Ember (Default) — Architectural Graphite + Warm Terracotta Copper */
+  :root,
+  [data-theme="obsidian"] {
+    --background: 225 14% 5%;
+    --foreground: 30 14% 94%;
+
+    --card: 225 13% 8.5%;
+    --card-foreground: 30 14% 94%;
+
+    --popover: 225 13% 10%;
+    --popover-foreground: 30 14% 94%;
+
+    --primary: 18 74% 55%;
+    --primary-soft: 18 42% 14%;
+    --primary-hover: 18 74% 48%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 22% 54%;
+    --secondary-soft: 210 24% 15%;
+    --secondary-hover: 210 22% 46%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 225 11% 13.5%;
+    --muted-foreground: 220 9% 58%;
+
+    --accent: 18 32% 13.5%;
+    --accent-foreground: 22 80% 74%;
+
+    --destructive: 0 72% 54%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 225 10% 16%;
+    --input: 225 10% 19%;
+    --ring: 18 74% 55%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 225 16% 3.6%;
+    --sidebar-foreground: 220 10% 76%;
+    --sidebar-primary: 18 74% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 18 32% 13.5%;
+    --sidebar-accent-foreground: 22 80% 74%;
+    --sidebar-border: 225 11% 13%;
+    --sidebar-ring: 18 74% 55%;
+
+    --shadow-soft: 0 2px 12px rgba(0, 0, 0, 0.4);
+    --shadow-soft-lg: 0 14px 32px -8px rgba(0, 0, 0, 0.58);
+    --shadow-elevation-1: 0 1px 3px rgba(0, 0, 0, 0.45);
+    --shadow-elevation-2: 0 6px 18px rgba(0, 0, 0, 0.5);
+    --shadow-elevation-3: 0 20px 48px -12px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.04);
+    --shadow-card: 0 1px 0 0 rgba(255, 255, 255, 0.03) inset, 0 4px 16px rgba(0, 0, 0, 0.42);
+
+    --scrollbar-thumb: rgba(148, 163, 184, 0.2);
+    --scrollbar-thumb-hover: rgba(148, 163, 184, 0.38);
+  }
+
+  /* 2. Pitch Black — True OLED #000000 Noir + Crisp Silver-White Primary */
+  [data-theme="pitch"] {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 96%;
+
+    --card: 240 5% 4.8%;
+    --card-foreground: 0 0% 96%;
+
+    --popover: 240 5% 6.5%;
+    --popover-foreground: 0 0% 96%;
+
+    --primary: 0 0% 96%;
+    --primary-soft: 240 5% 13%;
+    --primary-hover: 0 0% 85%;
+    --primary-foreground: 0 0% 4%;
+
+    --secondary: 200 78% 55%;
+    --secondary-soft: 200 40% 13%;
+    --secondary-hover: 200 78% 48%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 240 4% 10.5%;
+    --muted-foreground: 240 5% 56%;
+
+    --accent: 240 5% 12.5%;
+    --accent-foreground: 0 0% 96%;
+
+    --destructive: 0 74% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 4% 15%;
+    --input: 240 4% 18%;
+    --ring: 0 0% 88%;
+
+    --sidebar-background: 0 0% 1.6%;
+    --sidebar-foreground: 0 0% 74%;
+    --sidebar-primary: 0 0% 96%;
+    --sidebar-primary-foreground: 0 0% 4%;
+    --sidebar-accent: 240 5% 12%;
+    --sidebar-accent-foreground: 0 0% 96%;
+    --sidebar-border: 240 4% 12%;
+    --sidebar-ring: 0 0% 88%;
+  }
+
+  /* 3. Midnight Cobalt — Deep Enterprise Navy + Disciplined Steel Blue */
+  [data-theme="slate"] {
+    --background: 222 30% 5.8%;
+    --foreground: 213 28% 93%;
+
+    --card: 222 26% 9.4%;
+    --card-foreground: 213 28% 93%;
+
+    --popover: 222 26% 11.2%;
+    --popover-foreground: 213 28% 93%;
+
+    --primary: 212 92% 58%;
+    --primary-soft: 212 52% 15%;
+    --primary-hover: 212 92% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 195 72% 48%;
+    --secondary-soft: 195 45% 14%;
+    --secondary-hover: 195 72% 42%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 222 22% 14.5%;
+    --muted-foreground: 215 16% 58%;
+
+    --accent: 212 42% 15%;
+    --accent-foreground: 212 92% 76%;
+
+    --destructive: 0 74% 56%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 222 20% 17.5%;
+    --input: 222 20% 20.5%;
+    --ring: 212 92% 58%;
+
+    --sidebar-background: 222 34% 4.2%;
+    --sidebar-foreground: 215 18% 76%;
+    --sidebar-primary: 212 92% 58%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 212 42% 15%;
+    --sidebar-accent-foreground: 212 92% 76%;
+    --sidebar-border: 222 22% 14%;
+    --sidebar-ring: 212 92% 58%;
+  }
+
+  /* 4. Arctic Cyan — Cool Titanium Graphite + Glacier Cyan */
+  [data-theme="arctic"] {
+    --background: 210 18% 5%;
+    --foreground: 204 20% 94%;
+
+    --card: 210 16% 8.5%;
+    --card-foreground: 204 20% 94%;
+
+    --popover: 210 16% 10.5%;
+    --popover-foreground: 204 20% 94%;
+
+    --primary: 190 88% 52%;
+    --primary-soft: 190 48% 13%;
+    --primary-hover: 190 88% 44%;
+    --primary-foreground: 210 38% 6%;
+
+    --secondary: 214 68% 58%;
+    --secondary-soft: 214 40% 14%;
+    --secondary-hover: 214 68% 50%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 210 14% 13.5%;
+    --muted-foreground: 210 11% 58%;
+
+    --accent: 190 36% 13.5%;
+    --accent-foreground: 190 90% 74%;
+
+    --destructive: 0 74% 56%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 14% 16.5%;
+    --input: 210 14% 19.5%;
+    --ring: 190 88% 52%;
+
+    --sidebar-background: 210 22% 3.6%;
+    --sidebar-foreground: 210 12% 76%;
+    --sidebar-primary: 190 88% 52%;
+    --sidebar-primary-foreground: 210 38% 6%;
+    --sidebar-accent: 190 36% 13.5%;
+    --sidebar-accent-foreground: 190 90% 74%;
+    --sidebar-border: 210 14% 13%;
+    --sidebar-ring: 190 88% 52%;
+  }
+
+  /* 5. Crimson Carbon — Pure Neutral Matte Carbon + Signal Crimson */
+  [data-theme="crimson"] {
+    --background: 0 0% 4.3%;
+    --foreground: 0 0% 95%;
+
+    --card: 0 0% 7.8%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 0 0% 9.6%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 350 82% 54%;
+    --primary-soft: 350 44% 14%;
+    --primary-hover: 350 82% 46%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 215 24% 58%;
+    --secondary-soft: 215 20% 14%;
+    --secondary-hover: 215 24% 50%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 0 0% 13%;
+    --muted-foreground: 0 0% 58%;
+
+    --accent: 350 38% 14%;
+    --accent-foreground: 350 90% 76%;
+
+    --destructive: 0 76% 54%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 15.5%;
+    --input: 0 0% 19%;
+    --ring: 350 82% 54%;
+
+    --sidebar-background: 0 0% 3%;
+    --sidebar-foreground: 0 0% 76%;
+    --sidebar-primary: 350 82% 54%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 350 38% 14%;
+    --sidebar-accent-foreground: 350 90% 76%;
+    --sidebar-border: 0 0% 12.5%;
+    --sidebar-ring: 350 82% 54%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/25 selection:text-foreground;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
+      Roboto, sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    overflow-x: clip;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
+      sans-serif;
+    @apply font-semibold tracking-tight;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
+      Consolas, monospace;
+  }
+}
+
+@layer components {
+  .surface-card {
+    @apply bg-card text-card-foreground rounded-xl border border-border;
+    box-shadow: var(--shadow-card);
+  }
+
+  .card-hover {
+    @apply transition-all duration-200 hover:border-foreground/20 hover:bg-card/95 hover:-translate-y-0.5;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-primary-foreground px-4 py-2 rounded-xl hover:bg-primary-dark transition-colors duration-200;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary text-secondary-foreground px-4 py-2 rounded-xl hover:bg-secondary-dark transition-colors duration-200;
+  }
+
+  .btn-outline {
+    @apply border border-primary text-primary px-4 py-2 rounded-xl hover:bg-primary hover:text-primary-foreground transition-colors duration-200;
+  }
+
+  .card-student {
+    @apply surface-card p-6 rounded-2xl card-hover;
+  }
+
+  .attendance-present {
+    @apply bg-emerald-500/15 text-emerald-300 border border-emerald-500/25 rounded-full px-3 py-1 text-xs font-medium;
+  }
+
+  .attendance-absent {
+    @apply bg-rose-500/15 text-rose-300 border border-rose-500/25 rounded-full px-3 py-1 text-xs font-medium;
+  }
+
+  .attendance-leave {
+    @apply bg-amber-500/15 text-amber-300 border border-amber-500/25 rounded-full px-3 py-1 text-xs font-medium;
+  }
+
+  .attendance-holiday {
+    @apply bg-sky-500/15 text-sky-300 border border-sky-500/25 rounded-full px-3 py-1 text-xs font-medium;
+  }
+
+  .glass-effect {
+    @apply bg-card/80 backdrop-blur-md border border-border/70;
+  }
+}
+
+/* Custom scrollbar styling */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* Subtle architectural grid background helper for login */
+.bg-architectural-grid {
+  background-image: linear-gradient(
+      to right,
+      hsl(var(--border) / 0.35) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      hsl(var(--border) / 0.35) 1px,
+      transparent 1px
+    );
+  background-size: 48px 48px;
+}
+
+/* Animations */
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out forwards;
+}
+
+@keyframes scanline {
+  0% {
+    top: 0;
+  }
+  100% {
+    top: 100%;
+  }
+}
+.animate-scanline {
+  animation: scanline 2s linear infinite;
+}
+
+@keyframes success-mark {
+  0% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.animate-success-mark {
+  animation: success-mark 0.6s ease-out forwards;
+}
+
+/* Login architectural ambient motion (GPU-composited) */
+@keyframes atrium-drift-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(38px, 26px, 0) scale(1.08);
+  }
+}
+
+@keyframes atrium-drift-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-32px, -24px, 0) scale(1.1);
+  }
+}
+
+@keyframes atrium-float-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0);
+  }
+}
+
+@keyframes atrium-float-alt {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(10px, 12px, 0);
+  }
+}
+
+@keyframes atrium-room-pulse {
+  0%,
+  100% {
+    opacity: 0.1;
+  }
+  45%,
+  55% {
+    opacity: 0.68;
+  }
+}
+
+@keyframes atrium-blueprint-sweep {
+  0% {
+    transform: translate3d(0, -10%, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  88% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(0, 110%, 0);
+    opacity: 0;
+  }
+}
+
+.animate-atrium-drift-a {
+  animation: atrium-drift-a 18s ease-in-out infinite;
+}
+.animate-atrium-drift-b {
+  animation: atrium-drift-b 22s ease-in-out infinite;
+}
+.animate-atrium-float-slow {
+  animation: atrium-float-slow 13s ease-in-out infinite;
+}
+.animate-atrium-float-alt {
+  animation: atrium-float-alt 16s ease-in-out infinite;
+}
+.animate-atrium-room {
+  animation: atrium-room-pulse 6.5s ease-in-out infinite;
+}
+.animate-atrium-sweep {
+  animation: atrium-blueprint-sweep 10s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-atrium-drift-a,
+  .animate-atrium-drift-b,
+  .animate-atrium-float-slow,
+  .animate-atrium-float-alt,
+  .animate-atrium-room,
+  .animate-atrium-sweep {
+    animation: none !important;
+  }
+}
